@@ -1,3 +1,15 @@
+<p align="center">
+  <img src="static/img/Newlogo.png" alt="CyberGuardian logo" width="220" />
+</p>
+
+<p align="center">
+  <img alt="Python" src="https://img.shields.io/badge/Python-3.x-blue" />
+  <img alt="Flask" src="https://img.shields.io/badge/Flask-Web%20App-black" />
+  <img alt="ML" src="https://img.shields.io/badge/ML-Phishing%20Detection-brightgreen" />
+  <img alt="Last commit" src="https://img.shields.io/github/last-commit/AnanyaTulaskar1/c-shield" />
+  <img alt="Repo size" src="https://img.shields.io/github/repo-size/AnanyaTulaskar1/c-shield" />
+</p>
+
 # CyberGuardianApp
 
 A Flask web app that helps you detect **phishing vs legitimate** URLs using a pre-trained ML model, plus a few basic cybersecurity utilities (file scan, QR scan, DNS/WHOIS, ping).
@@ -9,6 +21,17 @@ A Flask web app that helps you detect **phishing vs legitimate** URLs using a pr
 - **QR scan**: Upload a QR image → decode URL → classify it.
 - **Network tools**: DNS lookup, WHOIS lookup, ping.
 - **User pages**: login/signup + basic usage logging (local files under `backend/`).
+
+## Demo (What to Try)
+
+1. Start the server (`backend/app.py`).
+2. Open `http://127.0.0.1:5000`.
+3. Create an account (Signup) and login.
+4. From the dashboard, try:
+   - **Check URL**: paste a URL and get a prediction.
+   - **Check File**: upload a file containing URLs and review per-URL results.
+   - **Check QR**: upload a QR image and classify the decoded URL.
+   - **DNS / WHOIS / Ping** tools.
 
 ## How It Works (High Level)
 
@@ -26,6 +49,10 @@ A Flask web app that helps you detect **phishing vs legitimate** URLs using a pr
 - `backend/legimate_links.csv` — trusted domains list (used in features)
 - `backend/users.json` — local user database (generated locally; not committed)
 - `requirements.txt` — Python dependencies (core + optional)
+
+## Screenshots
+
+![Model / Graph](static/img/GRAPH.PNG)
 
 ## Run Locally
 
