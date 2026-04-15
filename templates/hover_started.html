@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Hover Detection</title>
+  <script>
+    function pollClipboard() {
+      fetch("/check_clipboard")
+        .then(response => response.json())
+        .then(data => {
+          if (data.url) {
+            const alertBox = document.getElementById("alert");
+            alertBox.innerHTML = `<b>${data.result}</b> detected for:<br>${data.url}`;
+            alertBox.style.display = "block";
+          }
+        });
+    }
+
+    setInterval(pollClipboard, 2000); // Poll every 2s
+  </script>
+  <style>
+    :root {
+      --safe: #d4edda;
+      --danger: #f8d7da;
+      --text-safe: #155724;
+      --text-danger: #721c24;
+      --neon: #00ffff;
+      --dark-bg: #000;
+      --card-bg: rgba(0, 10, 30, 0.85);
+    }
+
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      margin: 0;
+      padding: 20px;
+      background: #203a43;
+      color: var(--neon);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+    }
+
+    .container {
+      max-width: 1000px;
+      width: 100%;
+      background: #203a43;
+      border-radius: 12px;
+      padding: 100px 30px;
+      border: 1px solid rgba(0, 255, 255, 0.2);
+      box-shadow: 0 0 25px rgba(0, 255, 255, 0.2);
+      backdrop-filter: blur(10px);
+    }
+
+    h1 {
+      text-align: center;
+      color: var(--neon);
+      margin-bottom: 30px;
+    }
+
+    .card {
+      padding: 100px;
+      background: var(--card-bg);
+      border-radius: 10px;
+      box-shadow: 0 0 15px rgba(0, 255, 255, 0.1);
+    }
+
+    .card h2 {
+      margin-top: 0;
+      color: #00cccc;
+    }
+
+    .hover-box {
+      margin-top: 20px;
+      padding: 15px;
+      border: 1px dashed var(--neon);
+      border-radius: 8px;
+      text-align: center;
+      font-size: 16px;
+      background-color: rgba(0, 0, 0, 0.3);
+    }
+
+    .hover-link {
+      display: inline-block;
+      color: var(--neon);
+      text-decoration: underline;
+      cursor: pointer;
+      margin-top: 10px;
+    }
+
+    .result {
+      margin-top: 20px;
+      padding: 15px;
+      border-radius: 6px;
+      font-weight: bold;
+    }
+
+    .safe {
+      background: var(--safe);
+      color: var(--text-safe);
+    }
+
+    .danger {
+      background: var(--danger);
+      color: var(--text-danger);
+    }
+
+    button {
+      width: 100%;
+      padding: 12px;
+      margin-top: 20px;
+      background-color: var(--neon);
+      color: #000;
+      font-weight: bold;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: background 0.3s ease;
+    }
+
+    button:hover {
+      background-color: #00cccc;
+    }
+
+    @media (max-width: 600px) {
+      .container {
+        padding: 30px 20px;
+      }
+
+      .card {
+        padding: 20px;
+      }
+
+      h1 {
+        font-size: 22px;
+      }
+
+      .alert {
+        text-align:center; margin-top: 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+    <div class="container">
+      <h2 style="text-align:center;">🖱️ Hover Detection Mode ON</h2>
+        <div class="card">
+          <h2>🖱️ Your copied a Link is Below</h2>
+          <div class="hover-box" id="hoverBox">
+            <a href="{{ url_for('dashboard') }}"></a>
+          </div>
+        </div>
+        <div style="text-align:center; margin-top: 20px;">
+          <a href="{{ url_for('dashboard') }}">
+            <button type="button" style="padding:10px 20px; font-weight:bold;">⬅ Back to Dashboard</button>
+          </a>
+        </div>
+    </div>  
+  <div id="alert"></div>
+</body>
+</html>

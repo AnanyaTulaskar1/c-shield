@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Welcome | CyberGuardian</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <style>
+    :root {
+      --bg-dark: #000;
+      --bg-light: #f4f4f4;
+      --text-dark: #00ffff;
+      --text-light: #000;
+      --card-bg-dark: rgba(0, 0, 50, 0.85);
+      --card-bg-light: white;
+      --highlight-dark: #00cccc;
+      --highlight-light: #0056b3;
+    }
+
+    body {
+      width: 100%;
+      margin: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      color: var(--text-dark);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100%;
+      transition: all 0.3s ease;
+      background:  #203a43;
+      font-family: 'Orbitron', sans-serif;
+      color: var(--text-light);
+    }
+
+    .container {
+      font-family: Arial, Helvetica, sans-serif;
+      width: 100%;
+      max-width: 100%;
+      background:  #203a43;
+      border: 1px solid rgba(0, 255, 255, 0.3);
+      padding: 30px 40px;
+      border-radius: 12px;
+      box-shadow: 0 0 25px rgba(0, 255, 255, 0.15);
+      backdrop-filter: blur(8px);
+    }
+
+    h1, h2 {
+      text-align: center;
+      color: var(--text-dark);
+      margin-bottom: 15px;
+    }
+
+    h3 {
+      margin-top: 25px;
+      color: var(--highlight-dark);
+    }
+
+    p, li {
+      font-size: 15px;
+      line-height: 1.6;
+      color: #e0f7ff;
+    }
+
+    ul {
+      padding-left: 20px;
+    }
+
+    .policy-box {
+      max-height: 350px;
+      overflow-y: auto;
+      background: #001f3f;
+      padding: 20px;
+      border-radius: 10px;
+      border: 1px solid #00ffff55;
+      margin-top: 20px;
+    }
+
+    .btn-container {
+      text-align: center;
+      margin-top: 30px;
+    }
+
+    button {
+      padding: 12px 25px;
+      font-size: 16px;
+      background: var(--text-dark);
+      color: var(--bg-dark);
+      border: none;
+      border-radius: 6px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: background 0.3s ease;
+    }
+
+    button:hover {
+      background: var(--highlight-dark);
+    }
+
+    @media (max-width: 600px) {
+      .container {
+        padding: 20px;
+      }
+
+      h1 {
+        font-size: 22px;
+      }
+
+      h2 {
+        font-size: 18px;
+      }
+    }
+  </style>
+  <script>
+    // Theme sync
+    window.onload = () => {
+      const theme = localStorage.getItem("theme") || "dark";
+      if (theme === "light") {
+        document.documentElement.style.setProperty('--bg-dark', '#ffffff');
+        document.documentElement.style.setProperty('--text-dark', '#000');
+        document.documentElement.style.setProperty('--card-bg-dark', '#ffffff');
+        document.documentElement.style.setProperty('--highlight-dark', '#0056b3');
+      }
+    };
+  </script>
+</head>
+<body>
+  <div class="container">
+    <h1>Welcome to CyberGuardianApp</h1>
+    <h2>Terms & Conditions and Privacy Policy</h2>
+
+    
+      <h3>Introduction</h3>
+      <p>
+        Welcome to CyberGuardianApp. By using this application, you agree to the terms and conditions laid out in this document. These terms govern your access to and use of CyberGuardianApp’s services, including its phishing detection, file monitoring, and QR code analysis features.
+      </p>
+      <p>
+        CyberGuardianApp is designed to provide proactive cybersecurity by detecting and alerting users about potentially harmful or suspicious links, files, and activities.
+      </p>
+
+      <h3>Terms of Use</h3>
+      <ul>
+        <li><strong>User Responsibility:</strong> Users are responsible for their actions. Illegal usage is strictly prohibited.</li>
+        <li><strong>License:</strong> Limited to personal use. No redistribution without permission.</li>
+        <li><strong>Security Features:</strong> Powered by ML models and APIs. Some false positives may occur.</li>
+        <li><strong>Prohibited Behavior:</strong> Reverse engineering, tampering, or abuse is forbidden.</li>
+        <li><strong>Updates:</strong> Features may change or stop without notice.</li>
+      </ul>
+
+      <h3>Privacy Policy</h3>
+      <ul>
+        <li><strong>Data:</strong> We only scan URLs and files. No personal info is stored.</li>
+        <li><strong>Scan Logs:</strong> Stored locally for your review. Not uploaded or shared.</li>
+        <li><strong>Third-Party:</strong> We may integrate external APIs (e.g. VirusTotal) transparently.</li>
+        <li><strong>Sessions:</strong> Encrypted sessions expire after logout or inactivity.</li>
+        <li><strong>Security:</strong> All checks are local; no behavioral tracking.</li>
+        <li><strong>Children:</strong> Not for under 13 years without adult guidance.</li>
+      </ul>
+
+      <h3>Consent</h3>
+      <p>By using this app, you agree to these terms. Exit if you disagree.</p>
+
+      <h3>Contact</h3>
+      <p>Need help? Email us at: <em>support@cyberguardianapp4.in</em></p>
+  
+
+    <script>
+      // Auto-set theme from localStorage
+      const currentTheme = localStorage.getItem("theme");
+      if (currentTheme === "light") {
+        document.body.classList.add("light-mode");
+      }
+    </script>
+    
+    <div class="btn-container">
+      <form action="/dashboard" method="post">
+        <button type="submit">Accept & Continue</button>
+      </form>
+    </div>
+  </div>
+</body>
+</html>

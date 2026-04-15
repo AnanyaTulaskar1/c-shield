@@ -1,0 +1,32 @@
+# Python bytecode / caches
+__pycache__/
+*.py[cod]
+
+# Virtual environments
+.venv/
+venv/
+env/
+backend/.venv/
+backend/venv/
+
+# Runtime output
+logs/
+backend/logs/
+static/uploads/
+backend/static/uploads/
+*.log
+
+# Local app data (do not commit real users)
+backend/users.json
+
+# Local secrets / env files
+.env
+.env.*
+
+# Build artifacts (PyInstaller, etc.)
+build/
+dist/
+
+# IDEs
+.vscode/
+.idea/

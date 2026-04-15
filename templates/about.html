@@ -1,0 +1,101 @@
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>About CyberGuardian</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --neon: #00ffff;
+      --dark-bg: #0f172a;
+      --light-bg: #203a43;
+      --text-color: #ffffff;
+    }
+
+    body {
+      margin: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      background: linear-gradient(to bottom, #0f172a, #203a43);
+      color: var(--text-color);
+      padding: 30px;
+    }
+
+    .container {
+      max-width: 900px;
+      margin: auto;
+      background: rgba(0, 0, 0, 0.6);
+      border: 1px solid var(--neon);
+      border-radius: 12px;
+      padding: 40px;
+      box-shadow: 0 0 20px rgba(0, 255, 255, 0.2);
+    }
+
+    h1 {
+      color: var(--neon);
+      font-size: 36px;
+      margin-bottom: 20px;
+    }
+
+    p {
+      font-size: 18px;
+      line-height: 1.7;
+      margin-bottom: 20px;
+    }
+
+    ul {
+      padding-left: 20px;
+    }
+
+    li {
+      margin-bottom: 10px;
+    }
+
+    .back-btn {
+      display: inline-block;
+      margin-top: 30px;
+      padding: 10px 20px;
+      background: var(--neon);
+      color: #000;
+      font-weight: bold;
+      text-decoration: none;
+      border-radius: 8px;
+      transition: background 0.3s ease;
+    }
+
+    .back-btn:hover {
+      background: #00cccc;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>👨‍💻 About CyberGuardian (C-Shield)</h1>
+    <p><strong>CyberGuardian</strong>, also known as <strong>C-Shield</strong>, is an intelligent cybersecurity assistant designed to help users detect and defend against phishing, malware, ransomware, and suspicious digital threats in real-time.</p>
+
+    <p>Our mission is to empower users with a free and powerful tool that enhances digital safety using cutting-edge Machine Learning and smart automation.</p>
+
+    <h2>🌐 What C-Shield Can Do</h2>
+    <ul>
+      <li>🛡️ <strong>URL Scanner:</strong> Detects phishing and malicious websites instantly.</li>
+      <li>📁 <strong>File Scanner:</strong> Flags suspicious executables and embedded links in documents.</li>
+      <li>📸 <strong>QR Code Scanner:</strong> Extracts and scans URLs from QR codes.</li>
+      <li>📱 <strong>APK Inspector:</strong> (Beta) Simulates APK checks to detect malicious behavior.</li>
+      <li>🖱️ <strong>Hover Detection:</strong> Real-time alert for any suspicious URL copied or hovered.</li>
+      <li>🔍 <strong>WHOIS & DNS Lookup:</strong> Investigate domain ownership and network records.</li>
+    </ul>
+
+    <h2>🚀 Our Vision</h2>
+    <p>We believe cybersecurity should be accessible, proactive, and educational. CyberGuardian is built for students, professionals, and organizations who want an extra layer of real-time protection against online threats.</p>
+
+    <h2>👨‍🔬 Developed With Passion</h2>
+    <p>This project was built by a dedicated team of cybersecurity enthusiasts as a capstone innovation for the modern web security era.</p>
+
+    <!-- Back Button -->
+      <div style="text-align:center; margin-top: 20px;">
+        <a href="{{ url_for('dashboard') }}">
+          <button type="button" style="padding:10px 20px; font-weight:bold;">⬅ Back to Dashboard</button>
+        </a>
+     </div>
+  </div>
+</body>
+</html>

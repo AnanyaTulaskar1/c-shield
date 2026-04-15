@@ -1,0 +1,25 @@
+body {
+  font-family: Arial;
+  margin: 30px;
+  background: #e6f0ff;
+}
+.hover-link {
+  font-size: 18px;
+  color: blue;
+  cursor: pointer;
+}
+#warningBox, #manualResult {
+  margin-top: 20px;
+  padding: 10px;
+  font-size: 16px;
+  border-radius: 5px;
+}
+.hidden { display: none; }
+.danger {
+  background-color: #ffcccc;
+  color: #a00;
+}
+.safe {
+  background-color: #ccffcc;
+  color: #060;
+}

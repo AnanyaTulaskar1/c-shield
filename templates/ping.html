@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Ping Host | CyberGuardian</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500&display=swap" rel="stylesheet">
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      background: linear-gradient(to bottom, #0f172a, #203a43);
+      color: #00ffff;
+      padding: 40px;
+    }
+    .container {
+      max-width: 800px;
+      margin: auto;
+      padding: 30px;
+      border: 1px solid #00ffff;
+      border-radius: 12px;
+      background: rgba(0, 0, 50, 0.85);
+      box-shadow: 0 0 25px rgba(0, 255, 255, 0.2);
+    }
+    input {
+      width: 80%;
+      padding: 10px;
+      border: 1px solid #00ffff;
+      border-radius: 6px;
+      background: transparent;
+      color: #fff;
+      font-size: 16px;
+    }
+    button {
+      padding: 10px 20px;
+      margin-left: 10px;
+      background-color: #00ffff;
+      border: none;
+      border-radius: 6px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    button:hover {
+      background-color: #00cccc;
+    }
+    .result {
+      margin-top: 20px;
+      white-space: pre-wrap;
+      background: rgba(0, 0, 0, 0.4);
+      padding: 20px;
+      border-radius: 10px;
+      color: white;
+      max-height: 400px;
+      overflow-y: auto;
+    }
+    a.back-link {
+      display: block;
+      margin-top: 25px;
+      color: #00ffff;
+      text-decoration: none;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h2>📡 Ping a Host</h2>
+    <input type="text" id="host" placeholder="Enter host (e.g., google.com)">
+    <button onclick="pingHost()">Ping</button>
+    <div id="pingResult" class="result"></div>
+    <div style="text-align:center; margin-top: 20px;">
+          <a href="{{ url_for('dashboard') }}">
+            <button type="button" style="padding:10px 20px; font-weight:bold;">⬅ Back to Dashboard</button>
+          </a>
+        </div>
+  </div>
+
+  <script>
+    function pingHost() {
+      const host = document.getElementById('host').value.trim();
+      if (!host) {
+        alert("Please enter a valid host or IP address.");
+        return;
+      }
+
+      fetch(`/api/ping?host=${host}`)
+        .then(response => response.json())
+        .then(data => {
+          document.getElementById('pingResult').innerText = data.ping_result || data.error || "Unknown error.";
+        })
+        .catch(err => {
+          document.getElementById('pingResult').innerText = "Error: " + err;
+        });
+    }
+  </script>
+</body>
+</html>

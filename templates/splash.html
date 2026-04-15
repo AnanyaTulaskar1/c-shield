@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>C-Shield Splash Screen</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <style>
+    body {
+      margin: 0;
+      background: radial-gradient(ellipse at center, #0f2027, #203a43, #2c5364);
+      font-family: 'Segoe UI', sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      padding: 0;
+      color: #00ffff;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .logo-container {
+      animation: fadeInScale 2.5s ease-in-out forwards;
+      text-align: center;
+    }
+
+    .logo-container img {
+      width: 150px;
+      height: auto;
+      filter: drop-shadow(0 0 15px #00ffff);
+    }
+
+    .logo-container h1 {
+      font-size: 36px;
+      margin-top: 20px;
+      letter-spacing: 2px;
+      color: #00ffff;
+      animation: flicker 2s infinite alternate;
+    }
+
+    @keyframes fadeInScale {
+      0% {
+        opacity: 0;
+        transform: scale(0.8);
+      }
+      100% {
+        opacity: 1;
+        transform: scale(1);
+      }
+    }
+
+    @keyframes flicker {
+      0% { opacity: 1; }
+      50% { opacity: 0.7; }
+      100% { opacity: 1; }
+    }
+
+    .splash-container {
+      text-align: center;
+      color: #00ffff;
+      animation: fadeIn 2s ease-in-out;
+    }
+
+    .splash-container h1 {
+      font-size: 50px;
+      letter-spacing: 3px;
+      text-shadow: 0 0 10px #00ffff, 0 0 20px #00cccc;
+    }
+
+    .splash-container p {
+      font-size: 20px;
+      margin-top: 15px;
+      color: #ccfaff;
+    }
+
+    @keyframes fadeIn {
+      0% { opacity: 0; transform: scale(0.8); }
+      100% { opacity: 1; transform: scale(1); }
+    }
+
+    .loader {
+      margin: 30px auto;
+      border: 6px solid #00ffff;
+      border-top: 6px solid transparent;
+      border-radius: 50%;
+      width: 60px;
+      height: 60px;
+      animation: spin 1.5s linear infinite;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+  </style>
+</head>
+<body>
+  <div class="splash-container">
+    <h1>🛡️ C-Shield</h1>
+    <p>CyberGuardian is Loading...</p>
+    <div class="loader"></div>
+  </div>
+
+  <div class="logo-container">
+    <img src="\static\img\Newlogo.png" alt="C-Shield Logo" />
+    <h1>CyberGuardian - C-Shield</h1>
+  </div>
+
+  <!-- Sound -->
+  <audio id="startup-sound" autoplay>
+    <source src="C:\Users\Keerthi\C-shield\CyberGuardianApp_Final\static\sound\startup.mp3" type="audio/mpeg">
+    Your browser does not support the audio element.
+  </audio>
+
+  <script>
+    setTimeout(function () {
+      window.location.href = "/login";
+    }, 3000);  // 2 seconds delay
+  </script>
+  
+</body>
+</html>

@@ -1,0 +1,15 @@
+Flask
+Flask-Mail
+joblib
+numpy
+pandas
+scikit-learn
+dnspython
+python-whois
+pyperclip
+
+# Optional features (uncomment if you need them):
+# opencv-python        # QR scan fallback via OpenCV
+# pyzbar               # QR scan via ZBar (may need ZBar installed on Windows)
+# PyMuPDF              # PDF URL extraction (fitz)
+# python-docx          # DOCX URL extraction

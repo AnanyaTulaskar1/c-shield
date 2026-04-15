@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Profile | CyberGuardian</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <style>
+    body {
+      background:  #203a43;
+      font-family: 'Segoe UI', sans-serif;
+      color: #00ffff;
+      padding: 40px;
+    }
+
+    .profile-container {
+      max-width: 600px;
+      background:  #203a43;
+      border: 1px solid #00ffff88;
+      border-radius: 12px;
+      padding: 30px;
+      margin: auto;
+      border: 1px solid rgba(0, 255, 255, 0.2);
+      box-shadow: 0 0 25px rgba(0, 255, 255, 0.15);
+    }
+
+    h2 {
+      text-align: center;
+      color: #00ffff;
+      background:  #203a43;
+    }
+
+    p {
+      font-size: 16px;
+      margin: 10px 0;
+      color: #e0f7ff;
+    }
+
+    h3 {
+      margin-top: 30px;
+      color: #00cccc;
+    }
+
+    ul {
+      list-style: none;
+      padding-left: 0;
+    }
+
+    li {
+      margin-bottom: 8px;
+      background: rgba(0, 10, 30, 0.85);
+      padding: 8px 12px;
+      border-left: 3px solid #00ffff;
+    }
+
+    .btn-group {
+      background:  #203a43;
+      margin-top: 30px;
+      display: flex;
+      justify-content: space-around;
+      flex-wrap: wrap;
+      gap: 15px;
+    }
+
+    a.btn {
+      background: #00ffff;
+      color: #000;
+      font-weight: bold;
+      padding: 12px 20px;
+      border-radius: 8px;
+      text-decoration: none;
+      display: inline-block;
+      transition: background 0.3s ease;
+    }
+
+    a.btn:hover {
+      background: #00cccc;
+    }
+  </style>
+</head>
+<body>
+  <div class="profile-container">
+    <h2>👤 User Profile</h2>
+    <p><strong>Username:</strong> {{ profile.username }}</p>
+    <p><strong>Email:</strong> {{ profile.email }}</p>
+    <p><strong>Phone:</strong> {{ profile.phone }}</p>
+
+    <h3>Scan History:</h3>
+    <ul>
+      {% for scan in profile.history %}
+        <li>{{ scan }}</li>
+      {% else %}
+        <li>No scans yet</li>
+      {% endfor %}
+    </ul>
+
+    <div class="btn-group">
+      <a href="/update-profile" class="btn">🔧 Update Profile</a>
+      <a href="/change-password" class="btn">🔐 Change Password</a>
+      <a href="/report" class="btn">📋 View Report</a>
+    </div>
+  </div>
+</body>
+</html>

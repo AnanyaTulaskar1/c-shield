@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>CyberGuardian | WHOIS Lookup</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --neon: #00ffff;
+      --dark-bg: #203a43;
+      --card-bg: rgba(0, 0, 50, 0.85);
+    }
+
+    body {
+      font-family: 'Orbitron', sans-serif;
+      margin: 0;
+      padding: 20px;
+      background: var(--dark-bg);
+      color: var(--neon);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+    }
+
+    .container {
+      max-width: 600px;
+      width: 100%;
+      background: var(--dark-bg);
+      border-radius: 12px;
+      padding: 40px;
+      border: 1px solid rgba(0, 255, 255, 0.2);
+      box-shadow: 0 0 25px rgba(0, 255, 255, 0.2);
+      backdrop-filter: blur(10px);
+    }
+
+    h1 {
+      text-align: center;
+      color: var(--neon);
+      margin-bottom: 30px;
+    }
+
+    .card {
+      padding: 30px;
+      background: var(--card-bg);
+      border-radius: 10px;
+      box-shadow: 0 0 15px rgba(0, 255, 255, 0.1);
+    }
+
+    .card h2 {
+      margin-top: 0;
+      color: #00cccc;
+    }
+
+    input[type="text"] {
+      width: 95%;
+      padding: 12px;
+      margin-top: 10px;
+      border: 1px solid var(--neon);
+      border-radius: 6px;
+      background: transparent;
+      color: #fff;
+      font-size: 15px;
+      margin-bottom: 15px;
+    }
+
+    input::placeholder {
+      color: #ccc;
+    }
+
+    button {
+      width: 100%;
+      padding: 12px;
+      background-color: var(--neon);
+      color: #000;
+      font-weight: bold;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: background 0.3s ease;
+    }
+
+    button:hover {
+      background-color: #00cccc;
+    }
+
+    .result {
+      margin-top: 20px;
+      padding: 15px;
+      border-radius: 6px;
+      background: rgba(0, 0, 0, 0.4);
+      color: white;
+      white-space: pre-wrap;
+      font-size: 14px;
+    }
+
+    .back-button {
+      text-align: center;
+      margin-top: 20px;
+    }
+
+    .back-button a button {
+      padding: 10px 20px;
+      font-weight: bold;
+    }
+
+    @media (max-width: 600px) {
+      .container {
+        padding: 20px;
+      }
+
+      .card {
+        padding: 20px;
+      }
+
+      h1 {
+        font-size: 22px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>🔍 CyberGuardian | WHOIS Lookup</h1>
+    <div class="card">
+      <h2>Enter Domain</h2>
+      <form id="whoisForm">
+        <input type="text" id="domain" name="domain" placeholder="e.g., example.com" required>
+        <button type="submit">Lookup</button>
+      </form>
+      <div id="output" class="result" style="display:none;"></div>
+            <!-- Back Button -->
+      <div style="text-align:center; margin-top: 20px;">
+        <a href="{{ url_for('dashboard') }}">
+          <button type="button" style="padding:10px 20px; font-weight:bold;">⬅ Back to Dashboard</button>
+        </a>
+     </div>
+    </div>
+    
+  </div>
+
+  <script>
+    document.getElementById('whoisForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      const domain = document.getElementById('domain').value;
+      const output = document.getElementById('output');
+      output.style.display = 'block';
+      output.innerText = 'Loading...';
+
+      fetch(`/api/whois?domain=${encodeURIComponent(domain)}`)
+        .then(response => {
+          if (!response.ok) {
+            throw new Error('Network response was not ok');
+          }
+          return response.json();
+        })
+        .then(data => {
+          if (data.error) {
+            output.innerText = 'Error: ' + data.error;
+          } else {
+            output.innerText = JSON.stringify(data, null, 2);
+          }
+        })
+        .catch(err => {
+          output.innerText = 'Error: ' + err.message;
+        });
+    });
+  </script>
+</body>
+</html>

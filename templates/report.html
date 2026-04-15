@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Scan Report | CyberGuardian</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <style>
+    body {
+      background: #000 url("/static/img/background-globe.png") center/cover no-repeat;
+      font-family: 'Segoe UI', sans-serif;
+      color: #00ffff;
+      padding: 40px;
+    }
+    .report-box {
+      background: rgba(0, 0, 50, 0.85);
+      padding: 30px;
+      border-radius: 12px;
+      border: 1px solid #00ffff88;
+      box-shadow: 0 0 25px rgba(0, 255, 255, 0.2);
+      max-width: 700px;
+      margin: auto;
+    }
+    h2 {
+      text-align: center;
+      margin-bottom: 20px;
+      color: #00ffff;
+    }
+    ul {
+      list-style: none;
+      padding: 0;
+    }
+    li {
+      background: rgba(0, 255, 255, 0.05);
+      margin-bottom: 10px;
+      padding: 10px;
+      border-left: 3px solid #00ffff;
+    }
+  </style>
+</head>
+<body>
+  <div class="report-box">
+    <h2>Your Scan History</h2>
+    <ul>
+      {% for item in history %}
+        <li>{{ item }}</li>
+      {% else %}
+        <li>No history available.</li>
+      {% endfor %}
+    </ul>
+  </div>
+</body>
+</html>

@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Upgrade - CyberGuardianApp</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&display=swap" rel="stylesheet">
+    <script src="https://kit.fontawesome.com/a2e0e6fd3c.js" crossorigin="anonymous"></script>
+    <style>
+        body {
+            background: linear-gradient(to right, #0f2027, #203a43, #2c5364);
+            font-family: Arial, Helvetica, sans-serif;
+            color: #fff;
+            margin: 0;
+            padding: 0;
+        }
+
+        .container {
+            padding: 40px;
+            max-width: 1200px;
+            margin: auto;
+        }
+
+        h1 {
+            text-align: center;
+            font-size: 3rem;
+            color: #00ffff;
+            margin-bottom: 10px;
+        }
+
+        p.intro {
+            text-align: center;
+            font-size: 1.1rem;
+            color: #ccc;
+            margin-bottom: 40px;
+        }
+
+        .features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+        }
+
+        .feature-card {
+            background: #1b1f2a;
+            border: 1px solid #00ffff44;
+            border-radius: 16px;
+            padding: 25px;
+            text-align: center;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 0 20px #00ffff99;
+        }
+
+        .feature-card i {
+            font-size: 2.5rem;
+            color: #00ffff;
+            margin-bottom: 15px;
+        }
+
+        .feature-title {
+            font-size: 1.3rem;
+            margin-bottom: 10px;
+            color: #00ffff;
+        }
+
+        .feature-desc {
+            font-size: 1rem;
+            color: #aaa;
+        }
+
+        .buttons {
+            margin-top: 40px;
+            text-align: center;
+        }
+
+        .btn {
+            padding: 12px 30px;
+            font-size: 1rem;
+            border: none;
+            border-radius: 8px;
+            margin: 10px;
+            cursor: pointer;
+            background-color: #00ffff;
+            color: #000;
+            transition: background 0.3s;
+            font-weight: bold;
+        }
+
+        .btn:hover {
+            background-color: #00b3b3;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Upgrade to Cyber Shield Pro</h1>
+        <p class="intro">Boost your protection with real-time domain monitoring, community intelligence, and more. Unlock Pro features today!</p>
+
+        <div class="features">
+            <div class="feature-card">
+                <i class="fas fa-shield-alt"></i>
+                <div class="feature-title">Enhanced Security</div>
+                <div class="feature-desc">Protect your brand and users from phishing, malware, and typosquatting attacks.</div>
+            </div>
+            <div class="feature-card">
+                <i class="fas fa-globe"></i>
+                <div class="feature-title">Real-Time Monitoring</div>
+                <div class="feature-desc">Continuously monitor domains and get instant alerts on emerging threats.</div>
+            </div>
+            <div class="feature-card">
+                <i class="fas fa-plug"></i>
+                <div class="feature-title">Easy Integration</div>
+                <div class="feature-desc">Seamlessly plug CyberGuardian into your existing email and security workflow.</div>
+            </div>
+            <div class="feature-card">
+                <i class="fas fa-users"></i>
+                <div class="feature-title">Community-Driven Intelligence</div>
+                <div class="feature-desc">Contribute to and benefit from a vast network of cybersecurity experts worldwide.</div>
+            </div>
+        </div>
+
+        <div class="buttons">
+            <a href="/signup"><button class="btn">Start Free</button></a>
+            <a href="/upgrade"><button class="btn">Upgrade to Pro</button></a>
+        </div>
+    </div>
+    <form action="/signup" method="get">
+        <button type="submit" class="btn-upgrade">Get Started</button>
+    </form>
+</body>
+</html>
